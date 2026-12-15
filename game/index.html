@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lantern Market — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true"><span></span></div>
+      <div>
+        <h1>Twin Lantern Market</h1>
+        <p>Two pictures. Eight sneaky differences. One sharp eye.</p>
+      </div>
+    </div>
+    <nav id="level-tabs" aria-label="Levels"></nav>
+  </header>
+
+  <section id="hud" aria-label="Game status">
+    <div class="hud-card" id="remaining-card">
+      <span class="hud-label">Differences left</span>
+      <strong id="remaining">8</strong>
+      <div id="dots" aria-hidden="true"></div>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Time</span>
+      <strong id="clock">3:00</strong>
+      <div id="time-track"><div id="time-fill"></div></div>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Score</span>
+      <strong id="score">0</strong>
+      <span id="combo">Combo ×1</span>
+    </div>
+    <div id="hud-actions">
+      <button id="hint-btn" type="button">Hint <span id="hints-left">3</span></button>
+      <button id="restart-btn" type="button">Restart</button>
+      <button id="sound-btn" type="button" aria-pressed="true">Sound on</button>
+    </div>
+  </section>
+
+  <section id="stage">
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag">Original</span><span id="scene-name-left"></span></figcaption>
+      <canvas id="panel-left" width="560" height="420" tabindex="0" aria-label="Original picture. Click a difference, or use arrow keys and Enter."></canvas>
+    </figure>
+    <div id="versus" aria-hidden="true">vs</div>
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag twin">Twin</span><span id="scene-name-right"></span></figcaption>
+      <canvas id="panel-right" width="560" height="420" tabindex="0" aria-label="Twin picture. Click a difference, or use arrow keys and Enter."></canvas>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <div id="overlay-stars" aria-hidden="true">★★★</div>
+        <h2 id="overlay-title">Every difference found!</h2>
+        <p id="overlay-text"></p>
+        <div id="overlay-actions">
+          <button id="overlay-primary" type="button">Next scene</button>
+          <button id="overlay-replay" type="button">Play again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="footer">
+    <p id="message" role="status">Click either picture where they differ. A wrong guess costs 5 seconds.</p>
+    <p id="keys">Keys: <kbd>←↑↓→</kbd> move ring · <kbd>Enter</kbd> mark · <kbd>H</kbd> hint · <kbd>R</kbd> restart · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> scenes</p>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
